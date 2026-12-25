@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usuários</title>
+  </head>
+  <body>
+    <h1>Usuários</h1>
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Criado em</th>
+        </tr>
+      </thead>
+      <tbody id="users-table-body"></tbody>
+    </table>
+
+    <script>
+      async function loadUsers() {
+        const response = await fetch('/users');
+        const users = await response.json();
+        const tableBody = document.getElementById('users-table-body');
+
+        users.forEach((user) => {
+          const row = document.createElement('tr');
+          const values = [
+            user.id,
+            user.name,
+            user.email,
+            new Date(user.created_at).toLocaleString('pt-BR'),
+          ];
+
+          values.forEach((value) => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+          });
+
+          tableBody.appendChild(row);
+        });
+      }
+
+      loadUsers();
+    </script>
+  </body>
+</html>
